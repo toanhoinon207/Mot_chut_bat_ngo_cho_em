@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Một chút bất ngờ cho cậu ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6e8 0%, #e8f0fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .avatar-box {
+            width: 90px;
+            height: 90px;
+            background: #ffd1dc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            box-shadow: 0 8px 16px rgba(255, 182, 193, 0.4);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 117, 140, 0.4);
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+        }
+
+        .btn-no {
+            background: #e0e0e0;
+            color: #666;
+            position: fixed;
+            z-index: 100;
+            transition: all 0.2s ease;
+        }
+
+        /* Hiệu ứng trái tim rơi */
+        .heart {
+            position: absolute;
+            color: #ff758c;
+            opacity: 0.6;
+            font-size: 18px;
+            animation: fall linear infinite;
+            top: -10%;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="avatar-box">🌙</div>
+        <h1>Chào Linh!</h1>
+        <p>
+            Mới quen vài ngày nên tớ cũng không muốn làm cậu thấy đường đột hay áp lực đâu. Chỉ là tớ thấy tụi mình khá hợp cạ và tớ thực sự muốn dành thời gian để hiểu sâu hơn về cậu. Nếu cậu không phiền thì tụi mình cùng nhau tìm hiểu nhé? 🥺❤️
+        </p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="acceptInvitation()">Đồng ý nha 💌</button>
+            <button class="btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Nhanh quá từ từ đã 😛</button>
+        </div>
+    </div>
+
+    <script>
+        // Link Messenger của bạn đã được gắn vào đây
+        const MY_CONTACT_LINK = "https://www.facebook.com/nguyen.uc.toan.100122"; 
+
+        function acceptInvitation() {
+            alert("Yayyy! Đợi Linh nhắn tin nhé 😉");
+            window.location.href = MY_CONTACT_LINK;
+        }
+
+        // Nút "Từ từ đã" sẽ nhảy đi chỗ khác khi di chuột vào hoặc bấm vào
+        const positions = [
+            { x: 45, y: 45 },
+            { x: 60, y: 45 },
+            { x: 45, y: 60 },
+            { x: 60, y: 60 },
+            { x: 35, y: 45 },
+            { x: 65, y: 50 },
+            { x: 40, y: 65 },
+            { x: 60, y: 65 }
+        ];
+
+        let currentPosition = 0;
+
+        function moveButton() {
+            const btn = document.getElementById("noBtn");
+
+            currentPosition++;
+
+            if (currentPosition >= positions.length) {
+                currentPosition = 0;
+            }
+
+            const position = positions[currentPosition];
+
+            btn.style.left = position.x + "vw";
+            btn.style.top = position.y + "vh";
+        }
+        // Tạo hiệu ứng tim rơi
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '✨'; 
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHearts, 400);
+    </script>
+</body>
+</html>
